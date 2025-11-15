@@ -1,22 +1,65 @@
+@font-face {
+    font-family: Poppins-Bold;
+    src: url(./assets/fonts/Poppins-Bold.ttf);
+}
+@font-face {
+    font-family: Poppins-EBI;
+    src: url(./assets/fonts/Poppins-ExtraBoldItalic.ttf);
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
+#root{
+    height: 100vh;
+    display: gird;
+    place-content: center;
+}
+body{
+    background-color: hsl(0,0%,90%);
+    font-family: Poppins-Bold;
+}
 .container{
-    
+    width: 500px;
+    margin: auto;
+    padding: 20px;
+    background-color: white;
+    border: none;
+    border-radius: 10px 10px 100px 10px;
 }
 
 .input{
     display:flex;
     flex-direction: row;
-    justify-content: space-around;
+    gap: 25px;
+
 }
 .input > *{
     display: flex;
     flex-direction: column;
-    align-items: center;
+
+}
+.input input{
+    width:125px;
+    height: 40px;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid hsl(0, 0%, 70%);
+    border-radius: 5px;
+    font-family: Poppins-Bold;
+    font-size: 1.2rem;
+}
+.input input:focus{
+    border: 2px solid blueviolet;
+    outline: none;
+}
+.input label{
+    font-size: 0.7rem;
+    color:hsl(0, 0%, 70%);
+    text-transform: uppercase;
+    letter-spacing: 3px;
 }
 
 .error{
@@ -24,4 +67,73 @@ input::-webkit-inner-spin-button {
 }
 .error input{
     border: 1px solid red;
+}
+.error label{
+    color:red
+}
+.error p {
+    font-size: 0.7rem;
+}
+
+.submit{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+hr{
+    width: 90%;
+    height: 1px;
+    border: none;
+    background-color: hsl(0,0%,80%);
+}
+.submit button{
+    height: 50px;
+    width: 50px;
+    border: none;
+    background-color: blueviolet;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+}
+.submit button:hover{
+    cursor: pointer;
+}
+.result{
+    font-family: Poppins-EBI;
+    font-size: 3rem;
+}
+.result p{
+    margin: 0;
+}
+.result span{
+    color: blueviolet;
+}
+
+
+@media(width < 600px){
+    .container{
+        width: 400px;
+    }
+    .input input{
+        width: 100px;
+    }
+}
+@media(width < 450px){
+    .container{
+        width: 80vw;
+    }
+    .input input{
+        width: 20vw;
+        padding: 10px;
+    }
+    .submit{
+        position: relative;
+        height: 50px;
+    }
+    .submit button{
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
 }

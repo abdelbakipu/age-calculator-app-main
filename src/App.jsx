@@ -26,11 +26,6 @@ function App(){
         else if(m0.includes(monthNum) && dayNum >= 1 && dayNum <= 30) return true;
         else if(monthNum === 2 && dayNum >= 1 && dayNum <=29) return true;
         else return false;
-
-        // if(m1.includes(month) && 1>= day >=31 ) return true;
-        // else if(m2.includes(month) && 1>= day >=30 ) return true;
-        // else if(month == 2 && 1>= day >=29 ) return true;
-        // else return false;
     }
 
     const checkDate = () => {
@@ -49,10 +44,6 @@ function App(){
             const calcedAge = calcAge(dayNum,monthNum,yearNum);
             setAge(calcedAge);
         }
-
-        // if(year > 2025) y = false;
-        // if(1> month > 12) m = false;
-        // if(!validDay) d = false;
     }
 
     const calcAge = (day, month, year) =>{
@@ -107,21 +98,21 @@ function App(){
             <div className="submit">
                 <hr />
                 <button onClick={checkDate}>
-                    <img src={icon} alt="Submit"/>
+                    <img src={icon} height={'30px'} width={'30px'} alt="Submit"/>
                 </button>
             </div>
             <div className="result">
                 {submitted && isValid.d && isValid.m && isValid.y ? (
                     <>
-                        <p>{age.years} years</p>
-                        <p>{age.months} months</p>
-                        <p>{age.days} days</p>
+                        <p><span>{age.years}</span> years</p>
+                        <p><span>{age.months}</span> months</p>
+                        <p><span>{age.days}</span> days</p>
                     </>
                 ):(
                     <>
-                        <p>__ years</p>
-                        <p>__ months</p>
-                        <p>__ days</p>
+                        <p><span>--</span> years</p>
+                        <p><span>--</span> months</p>
+                        <p><span>--</span> days</p>
                     </>
                 )}
             </div>
